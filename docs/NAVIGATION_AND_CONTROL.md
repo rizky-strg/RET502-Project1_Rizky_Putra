@@ -63,7 +63,7 @@ v = v_cmd * max(0.12, heading_factor)
 ```
 
 <p align="center">
-  <img src="assets/velocity_profile.png" alt="Profil Kecepatan Linier terhadap Error Sudut Hadap Alpha" width="84%"/>
+  <img src="assets/rizky_control_response.png" alt="Modulasi Kecepatan Linier Kontinu dan Kinematika Roda Diferensial" width="96%"/>
 </p>
 
 | Kondisi Galat Sudut ($\alpha$) | Rasio Kecepatan ($v / v_{\text{cmd}}$) | Kecepatan pada $v_{\text{cmd}} = 0{,}30\text{ m/s}$ | Perilaku Robot |

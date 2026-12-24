@@ -14,7 +14,7 @@
 Sistem simulasi dan kendali **DT-14 Coast Guard ASV** dibangun di atas arsitektur modular berbasis **ROS 2 Jazzy Jalisco** dan **Gazebo Harmonic**. Setiap fungsi utama—simulasi fisika, persepsi citra, perencanaan jalur, manajemen misi, visualisasi, hingga jembatan perangkat keras—dipisahkan menjadi *node* independen yang berkomunikasi melalui topik ROS 2 (*publish–subscribe*).
 
 <p align="center">
-  <img src="assets/system_architecture.png" alt="Arsitektur Sistem DT-14 Coast Guard ASV" width="95%"/>
+  <img src="assets/rizky_ros2_architecture.svg" alt="Arsitektur Sistem DT-14 Coast Guard ASV" width="98%"/>
 </p>
 
 ```mermaid
