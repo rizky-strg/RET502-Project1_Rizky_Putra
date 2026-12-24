@@ -90,18 +90,9 @@ v = v_cmd * max(0.12, heading_factor)
 
 Urutan misi 4 tahap dikendalikan oleh *Finite State Machine* (8 state) yang sekaligus memicu `image_capture.py` dan mengontrol ketiga LED status:
 
-```mermaid
-stateDiagram-v2
-    [*] --> IDLE
-    IDLE --> GATES : /mission/command = "start"
-    GATES --> OBJ_11 : 10/10 gerbang terlewati
-    OBJ_11 --> OBJ_11_AT : Sejajar sisi luar Objek 11 (Biru)
-    OBJ_11_AT --> OBJ_12 : Foto tersimpan / dwell ≤ 5s
-    OBJ_12 --> OBJ_12_AT : Sejajar sisi dalam Objek 12 (Hijau)
-    OBJ_12_AT --> FINISH : Foto tersimpan / dwell ≤ 5s
-    FINISH --> DONE : Tiba di depan bola tengah Objek 13
-    DONE --> [*]
-```
+<p align="center">
+  <img src="assets/rizky_fsm_diagram.svg" alt="Diagram Finite State Machine 8-State dan Kontrol LED DT-14" width="100%"/>
+</p>
 
 | No. | State | Perilaku Robot | Aksi Tambahan | Status LED |
 | :---: | :--- | :--- | :--- | :--- |

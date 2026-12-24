@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="DT-14 Finite State Machine & LED Telemetry Diagram">
+  <defs>
+    <linearGradient id="fsmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060E20"/>
+      <stop offset="100%" stop-color="#0D1C38"/>
+    </linearGradient>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ADE80"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F87171"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="440" rx="14" fill="url(#fsmBg)" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC" letter-spacing="0.5">
+    FINITE STATE MACHINE (8-STATE) &amp; KONTROL LED MISI DT-14
+  </text>
+  <text x="36" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94A3B8">
+    Transisi otonom pada gate_navigator.py dengan pemicu image_capture.py dan keluaran LED RGB
+  </text>
+
+  <!-- ROW 1: S0 IDLE -> S1 GATES -> S2 OBJ_11 -> S3 OBJ_11_AT -->
+  <!-- S0: IDLE -->
+  <g transform="translate(36, 90)">
+    <rect width="224" height="112" rx="12" fill="#111C33" stroke="#64748B" stroke-width="2"/>
+    <rect x="14" y="12" width="38" height="20" rx="6" fill="#1E293B"/>
+    <text x="33" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#CBD5E1">S0</text>
+    <text x="62" y="27" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#F8FAFC">IDLE</text>
+    <text x="14" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">Siaga di titik start (5.08, 0.68)</text>
+    <text x="14" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Menunggu /mission/command</text>
+    <rect x="14" y="82" width="92" height="20" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <circle cx="26" cy="92" r="4" fill="#475569"/>
+    <text x="36" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94A3B8">LED: OFF</text>
+  </g>
+
+  <!-- S1: GATES -->
+  <g transform="translate(338, 90)">
+    <rect width="224" height="112" rx="12" fill="#0E223D" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="14" y="12" width="38" height="20" rx="6" fill="#164E63"/>
+    <text x="33" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#67E8F9">S1</text>
+    <text x="62" y="27" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#38BDF8">GATES</text>
+    <text x="14" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#E0F2FE">Lintasi 10 gerbang (G01–G10)</text>
+    <text x="14" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">A* + Chaikin + Pure Pursuit (0.30 m/s)</text>
+    <rect x="14" y="82" width="92" height="20" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <circle cx="26" cy="92" r="4" fill="#475569"/>
+    <text x="36" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94A3B8">LED: OFF</text>
+  </g>
+
+  <!-- S2: OBJ_11 -->
+  <g transform="translate(640, 90)">
+    <rect width="224" height="112" rx="12" fill="#102140" stroke="#60A5FA" stroke-width="2"/>
+    <rect x="14" y="12" width="38" height="20" rx="6" fill="#1E3A8A"/>
+    <text x="33" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#BFDBFE">S2</text>
+    <text x="62" y="27" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#93C5FD">OBJ_11</text>
+    <text x="14" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#DBEAFE">Dekati sisi LUAR balok biru</text>
+    <text x="14" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Kecepatan jelajah v_leg = 0.25 m/s</text>
+    <rect x="14" y="82" width="92" height="20" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <circle cx="26" cy="92" r="4" fill="#475569"/>
+    <text x="36" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94A3B8">LED: OFF</text>
+  </g>
+
+  <!-- S3: OBJ_11_AT -->
+  <g transform="translate(942, 90)">
+    <rect width="224" height="112" rx="12" fill="#0B254B" stroke="#3B82F6" stroke-width="2.5"/>
+    <rect x="14" y="12" width="38" height="20" rx="6" fill="#1D4ED8"/>
+    <text x="33" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">S3</text>
+    <text x="62" y="27" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#60A5FA">OBJ_11_AT</text>
+    <text x="14" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#EFF6FF">Berhenti &amp; simpan foto biru</text>
+    <text x="14" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#93C5FD">Tercatat: t = 61 s (19:23:33)</text>
+    <rect x="14" y="82" width="114" height="20" rx="10" fill="#172554" stroke="#3B82F6" stroke-width="1.2"/>
+    <circle cx="26" cy="92" r="4.5" fill="#3B82F6"/>
+    <text x="37" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#93C5FD">LED BIRU ON</text>
+  </g>
+
+  <!-- ROW 2 (Right to Left serpentine): S4 OBJ_12 <- S5 OBJ_12_AT <- S6 FINISH <- S7 DONE -->
+  <!-- Actually keep Left-to-Right Row 2 OR Serpentine Right-to-Left! Serpentine avoids long crossing arrows!
+       Wait: Row 1 ends at S3 (right, x=942). Dropping down to Row 2 Right (S4 OBJ_12 at x=942) -> S5 OBJ_12_AT (x=640) -> S6 FINISH (x=338) -> S7 DONE (x=36) is super clean with zero crossing lines! -->
+
+  <!-- S4: OBJ_12 (Rightmost Row 2) -->
+  <g transform="translate(942, 260)">
+    <rect width="224" height="112" rx="12" fill="#0C2420" stroke="#22C55E" stroke-width="2"/>
+    <rect x="14" y="12" width="38" height="20" rx="6" fill="#166534"/>
+    <text x="33" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#BBF7D0">S4</text>
+    <text x="62" y="27" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#4ADE80">OBJ_12</text>
+    <text x="14" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#DCFCE7">Manuver ke sisi DALAM hijau</text>
+    <text x="14" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Hindari kotak via A* (v_leg 0.25 m/s)</text>
+    <rect x="14" y="82" width="92" height="20" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <circle cx="26" cy="92" r="4" fill="#475569"/>
+    <text x="36" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94A3B8">LED: OFF</text>
+  </g>
+
+  <!-- S5: OBJ_12_AT -->
+  <g transform="translate(640, 260)">
+    <rect width="224" height="112" rx="12" fill="#082E1E" stroke="#22C55E" stroke-width="2.5"/>
+    <rect x="14" y="12" width="38" height="20" rx="6" fill="#15803D"/>
+    <text x="33" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">S5</text>
+    <text x="62" y="27" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#4ADE80">OBJ_12_AT</text>
+    <text x="14" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#ECFDF5">Berhenti &amp; simpan foto hijau</text>
+    <text x="14" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#86EFAC">Tercatat: t = 70 s (19:23:42)</text>
+    <rect x="14" y="82" width="122" height="20" rx="10" fill="#052E16" stroke="#22C55E" stroke-width="1.2"/>
+    <circle cx="26" cy="92" r="4.5" fill="#22C55E"/>
+    <text x="37" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#86EFAC">LED HIJAU ON</text>
+  </g>
+
+  <!-- S6: FINISH -->
+  <g transform="translate(338, 260)">
+    <rect width="224" height="112" rx="12" fill="#241529" stroke="#F472B6" stroke-width="2"/>
+    <rect x="14" y="12" width="38" height="20" rx="6" fill="#831843"/>
+    <text x="33" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#FBCFE8">S6</text>
+    <text x="62" y="27" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#F472B6">FINISH</text>
+    <text x="14" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#FCE7F3">Menuju depan bola tengah #13</text>
+    <text x="14" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Penyelarasan pose (align PID)</text>
+    <rect x="14" y="82" width="92" height="20" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <circle cx="26" cy="92" r="4" fill="#475569"/>
+    <text x="36" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#94A3B8">LED: OFF</text>
+  </g>
+
+  <!-- S7: DONE -->
+  <g transform="translate(36, 260)">
+    <rect width="224" height="112" rx="12" fill="#320E14" stroke="#EF4444" stroke-width="2.5"/>
+    <rect x="14" y="12" width="38" height="20" rx="6" fill="#B91C1C"/>
+    <text x="33" y="26" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">S7</text>
+    <text x="62" y="27" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#F87171">DONE</text>
+    <text x="14" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#FEE2E2">Docking presisi selesai (v = 0)</text>
+    <text x="14" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#FCA5A5">Tercatat: t = 83 s (19:23:55)</text>
+    <rect x="14" y="82" width="124" height="20" rx="10" fill="#450A0A" stroke="#EF4444" stroke-width="1.2"/>
+    <circle cx="26" cy="92" r="4.5" fill="#EF4444"/>
+    <text x="37" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FCA5A5">LED MERAH ON</text>
+  </g>
+
+  <!-- Arrows Row 1 -->
+  <line x1="260" y1="146" x2="334" y2="146" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrSky)"/>
+  <text x="297" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#7DD3FC">start</text>
+
+  <line x1="562" y1="146" x2="636" y2="146" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <text x="599" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#93C5FD">10/10 gate</text>
+
+  <line x1="864" y1="146" x2="938" y2="146" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <text x="901" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#93C5FD">sejajar</text>
+
+  <!-- Vertical Transition S3 -> S4 -->
+  <line x1="1054" y1="202" x2="1054" y2="256" stroke="#4ADE80" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="1064" y="233" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#86EFAC">foto / ≤ 5 s</text>
+
+  <!-- Arrows Row 2 (Right to Left) -->
+  <line x1="942" y1="316" x2="868" y2="316" stroke="#4ADE80" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="905" y="306" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#86EFAC">sejajar</text>
+
+  <line x1="640" y1="316" x2="566" y2="316" stroke="#F87171" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="603" y="306" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#FCA5A5">foto / ≤ 5 s</text>
+
+  <line x1="338" y1="316" x2="264" y2="316" stroke="#F87171" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="301" y="306" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#FCA5A5">dock ±0.07m</text>
+
+  <!-- Footer Expression Strip -->
+  <rect x="36" y="392" width="1130" height="32" rx="8" fill="#09152B" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="54" y="412" font-family="Consolas, monospace" font-size="11.5" fill="#CBD5E1">
+    Logika LED (gate_navigator.py):   led_blue = (st == 'OBJ_11_AT')   |   led_green = (st == 'OBJ_12_AT')   |   led_red = (st == 'DONE')
+  </text>
+</svg>
