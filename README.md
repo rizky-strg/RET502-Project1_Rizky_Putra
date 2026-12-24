@@ -163,7 +163,7 @@ $$v = v_{\text{cmd}} \cdot \max\left(0{,}12,\; \cos^2\left(\frac{\text{clamp}(\a
 Transisi misi 4 fase dan keluaran 3 LED status diatur oleh mesin state pada `gate_navigator.py`:
 
 <p align="center">
-  <img src="docs/assets/rizky_fsm_diagram.svg" alt="Diagram Finite State Machine 8-State dan Kontrol LED DT-14" width="100%"/>
+  <img src="docs/assets/rizky_fsm_diagram.png" alt="Diagram Finite State Machine 8-State dan Kontrol LED DT-14" width="100%"/>
 </p>
 
 <p align="center">

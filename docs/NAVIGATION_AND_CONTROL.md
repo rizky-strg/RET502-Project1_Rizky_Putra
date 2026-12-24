@@ -91,7 +91,7 @@ v = v_cmd * max(0.12, heading_factor)
 Urutan misi 4 tahap dikendalikan oleh *Finite State Machine* (8 state) yang sekaligus memicu `image_capture.py` dan mengontrol ketiga LED status:
 
 <p align="center">
-  <img src="assets/rizky_fsm_diagram.svg" alt="Diagram Finite State Machine 8-State dan Kontrol LED DT-14" width="100%"/>
+  <img src="assets/rizky_fsm_diagram.png" alt="Diagram Finite State Machine 8-State dan Kontrol LED DT-14" width="100%"/>
 </p>
 
 | No. | State | Perilaku Robot | Aksi Tambahan | Status LED |
