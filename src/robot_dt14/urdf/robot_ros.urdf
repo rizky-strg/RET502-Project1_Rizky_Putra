@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  robot_ros.urdf - Model Robot Diferensial (Diadaptasi dari robot.xacro)
+  Digunakan dalam simulasi lapangan Coast Guard (coast_guard_sim)
+-->
+<robot name="robot_ros">
+
+  <!-- Root frame 'base' pada titik tengah poros roda (axle level) -->
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
+    </inertial>
+  </link>
+
+  <!-- Bodi Utama Robot (Dimensi mendekati DT-14 dari robot.xacro: 13 x 13.6 x 9 cm) -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.045" rpy="0 0 0"/>
+      <mass value="0.422"/>
+      <inertia
+        ixx="0.000935" ixy="0" ixz="0"
+        iyy="0.000878" iyz="0"
+        izz="0.001244"/>
+    </inertial>
+
+    <!-- Visual Bodi Utama Kotak Putih/Silver -->
+    <visual name="body_box_visual">
+      <origin xyz="0 0 0.045" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.130 0.136 0.090"/>
+      </geometry>
+      <material name="body_white">
+        <color rgba="0.90 0.92 0.96 1.0"/>
+      </material>
+    </visual>
+
+    <!-- Visual Top Plate / Deck Atas -->
+    <visual name="body_deck_visual">
+      <origin xyz="0 0 0.093" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.120 0.124 0.006"/>
+      </geometry>
+      <material name="deck_accent">
+        <color rgba="0.25 0.35 0.50 1.0"/>
+      </material>
+    </visual>
+
+    <!-- Collision Bodi Kotak Stabil -->
+    <collision name="body_collision">
+      <origin xyz="0 0 0.045" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.130 0.136 0.090"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_to_base_link" type="fixed">
+    <parent link="base"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Roda Penggerak Kiri -->
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0214"/>
+      <inertia ixx="7.94e-6" ixy="0" ixz="0" iyy="1.27e-5" iyz="0" izz="7.94e-6"/>
+    </inertial>
+    <visual name="left_wheel_visual">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.03445" length="0.030"/>
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.12 0.12 0.12 1.0"/>
+      </material>
+    </visual>
+    <collision name="left_wheel_collision">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.03445" length="0.030"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.083 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- Roda Penggerak Kanan -->
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0214"/>
+      <inertia ixx="7.94e-6" ixy="0" ixz="0" iyy="1.27e-5" iyz="0" izz="7.94e-6"/>
+    </inertial>
+    <visual name="right_wheel_visual">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.03445" length="0.030"/>
+      </geometry>
+      <material name="wheel_dark"/>
+    </visual>
+    <collision name="right_wheel_collision">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.03445" length="0.030"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.083 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- Caster Depan (Free Roller) -->
+  <link name="front_caster">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="4.58e-7" ixy="0" ixz="0" iyy="4.58e-7" iyz="0" izz="4.58e-7"/>
+    </inertial>
+    <visual>
+      <geometry><sphere radius="0.012"/></geometry>
+      <material name="caster_gray"><color rgba="0.30 0.30 0.32 1.0"/></material>
+    </visual>
+    <collision>
+      <geometry><sphere radius="0.012"/></geometry>
+    </collision>
+  </link>
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base"/>
+    <child link="front_caster"/>
+    <origin xyz="0.050 0 -0.02245" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Caster Belakang (Free Roller) -->
+  <link name="rear_caster">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="4.58e-7" ixy="0" ixz="0" iyy="4.58e-7" iyz="0" izz="4.58e-7"/>
+    </inertial>
+    <visual>
+      <geometry><sphere radius="0.012"/></geometry>
+      <material name="caster_gray"/>
+    </visual>
+    <collision>
+      <geometry><sphere radius="0.012"/></geometry>
+    </collision>
+  </link>
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base"/>
+    <child link="rear_caster"/>
+    <origin xyz="-0.045 0 -0.02245" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Sensor IMU -->
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.005"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.025 0 0.098" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Marker Visual ArUco (diganti otomatis oleh sim.launch.py) -->
+  <link name="apriltag_3_link">
+    <visual name="apriltag_3_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robot_dt14/meshes/markers/apriltag_3.dae" scale="0.090 0.090 0.090"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="apriltag_3_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="apriltag_3_link"/>
+    <origin xyz="-0.010 0 0.0965" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ========================================== -->
+  <!-- 3 LAMPU INDIKATOR LED (MERAH, HIJAU, BIRU) -->
+  <!-- ========================================== -->
+  <!-- LED MERAH (kanan) -->
+  <link name="led_red_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.006" length="0.008"/></geometry>
+      <material name="led_red_mat"><color rgba="0.90 0.10 0.10 1.0"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+  </link>
+  <joint name="led_red_joint" type="fixed">
+    <parent link="base_link"/><child link="led_red_link"/>
+    <origin xyz="0.050 -0.035 0.100" rpy="0 0 0"/>
+  </joint>
+
+  <!-- LED HIJAU (tengah) -->
+  <link name="led_green_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.006" length="0.008"/></geometry>
+      <material name="led_green_mat"><color rgba="0.10 0.90 0.15 1.0"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+  </link>
+  <joint name="led_green_joint" type="fixed">
+    <parent link="base_link"/><child link="led_green_link"/>
+    <origin xyz="0.050 0.000 0.100" rpy="0 0 0"/>
+  </joint>
+
+  <!-- LED BIRU (kiri) -->
+  <link name="led_blue_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.006" length="0.008"/></geometry>
+      <material name="led_blue_mat"><color rgba="0.10 0.45 0.95 1.0"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/>
+      <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+  </link>
+  <joint name="led_blue_joint" type="fixed">
+    <parent link="base_link"/><child link="led_blue_link"/>
+    <origin xyz="0.050 0.035 0.100" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Sifat Kontak Gazebo -->
+  <gazebo reference="left_wheel">
+    <mu1>2.5</mu1><mu2>2.5</mu2><kp>1000000</kp><kd>1</kd>
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+  <gazebo reference="right_wheel">
+    <mu1>2.5</mu1><mu2>2.5</mu2><kp>1000000</kp><kd>1</kd>
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+  <gazebo reference="front_caster">
+    <mu1>0.01</mu1><mu2>0.01</mu2><kp>1000000</kp><kd>1</kd>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="rear_caster">
+    <mu1>0.01</mu1><mu2>0.01</mu2><kp>1000000</kp><kd>1</kd>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="base_link">
+    <material>Gazebo/White</material>
+  </gazebo>
+  <gazebo reference="led_red_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="led_green_link">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  <gazebo reference="led_blue_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <topic>/imu</topic>
+    </sensor>
+  </gazebo>
+
+  <!-- Plugin Gazebo Harmonic -->
+  <gazebo>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.166</wheel_separation>
+      <wheel_radius>0.03445</wheel_radius>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <publish_wheel_tf>false</publish_wheel_tf>
+      <publish_wheel_joint_state>false</publish_wheel_joint_state>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_model_pose>true</publish_model_pose>
+      <publish_link_pose>false</publish_link_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_sensor_pose>false</publish_sensor_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <static_publisher>false</static_publisher>
+      <update_frequency>30</update_frequency>
+    </plugin>
+  </gazebo>
+</robot>

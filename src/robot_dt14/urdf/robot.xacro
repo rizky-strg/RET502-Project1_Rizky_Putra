@@ -1,0 +1,353 @@
+<?xml version="1.0"?>
+<!-- ####################################################################### -->
+<!-- URDF/XACRO DESCRIPTION OF THE DIFFERENTIAL DRIVE ROBOT                   -->
+<!-- Diadaptasi mendekati dimensi dan proporsi robot DT-14                   -->
+<!-- ####################################################################### -->
+<robot name="differential_drive_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<!-- ####################################################################### -->
+<!--             Geometry and constants (Dimensi mendekati Robot DT-14)      -->
+<!-- ####################################################################### -->
+<xacro:property name="pi_const" value="3.14159265359"/>
+
+<!-- Dimensi Bodi Utama (DT-14: Panjang 13 cm, Tinggi 9 cm, Lebar 13.6 cm) -->
+<xacro:property name="a" value="0.130" />
+<xacro:property name="b" value="0.090" />
+<xacro:property name="c" value="0.136" />
+
+<!-- Dimensi Roda dan Caster (DT-14: radius 3.445 cm, lebar roda 3.0 cm, caster 1.2 cm) -->
+<xacro:property name="r" value="0.03445"/>
+<xacro:property name="d" value="0.030"/>
+<xacro:property name="r_c" value="0.012"/>
+
+<!-- Titik acuan geometri -->
+<!-- Elevasi pusat bodi di atas tanah agar bodi berada tepat di atas poros roda -->
+<xacro:property name="s1" value="${b/2 + r}"/>
+<!-- Posisi X poros roda penggerak (terletak di tengah bodi robot) -->
+<xacro:property name="s2" value="0.0"/>
+<!-- Posisi X caster depan & belakang untuk stabilitas 2 roda tanpa tipping -->
+<xacro:property name="s3_front" value="0.050"/>
+<xacro:property name="s3_rear" value="-0.045"/>
+<!-- Separasi lateral roda Y (c/2 + d/2 = 0.068 + 0.015 = 0.083 m -> Track: 0.166 m) -->
+<xacro:property name="s4" value="${c/2 + d/2}"/>
+
+<!-- ####################################################################### -->
+<!--               Massa dan Inersia Realistis Sesuai DT-14                  -->
+<!-- ####################################################################### -->
+<!-- Kerapatan ekuivalen untuk menghasilkan massa total DT-14 (~0.48 kg) -->
+<xacro:property name="d1" value="265.0"/>    <!-- Menghasilkan massa bodi ~0.422 kg -->
+<xacro:property name="d2" value="191.0"/>    <!-- Menghasilkan massa per roda ~0.0214 kg -->
+<xacro:property name="d3" value="1100.0"/>   <!-- Caster nilon ~0.008 kg -->
+
+<xacro:property name="m1" value="${d1 * a * b * c}"/>
+<xacro:property name="m2" value="${d2 * pi_const * r * r * d}"/>
+<xacro:property name="m3" value="${d3 * (4.0/3.0) * pi_const * r_c * r_c * r_c}"/>
+
+<!-- Momen Inersia Bodi Kotak -->
+<xacro:property name="Ix_body"  value="${(1.0/12.0) * m1 * (b*b + c*c)}" />
+<xacro:property name="Iy_body"  value="${(1.0/12.0) * m1 * (a*a + b*b)}" />
+<xacro:property name="Iz_body"  value="${(1.0/12.0) * m1 * (a*a + c*c)}" />
+
+<!-- Momen Inersia Silinder Roda -->
+<xacro:property name="Iz_wheel" value="${0.5 * m2 * r * r}" />
+<xacro:property name="I_wheel"  value="${(1.0/12.0) * m2 * (3.0*r*r + d*d)}" />
+
+<!-- Momen Inersia Bola Caster -->
+<xacro:property name="I_caster" value="${(2.0/5.0) * m3 * r_c * r_c}" />
+
+<!-- Macro Inersia Bodi -->
+<xacro:macro name="inertia_body">
+    <inertial>
+        <origin rpy="0 0 0" xyz="0 0 ${s1}"/>
+        <mass value="${m1}"/>
+        <inertia ixx="${Ix_body}" ixy="0.0" ixz="0.0" iyy="${Iy_body}" iyz="0" izz="${Iz_body}" />
+    </inertial>
+</xacro:macro>
+
+<!-- Macro Inersia Roda -->
+<xacro:macro name="inertia_wheel">
+    <inertial>
+        <origin rpy="1.570795 0 0" xyz="0 0 0"/>
+        <mass value="${m2}"/>
+        <inertia ixx="${I_wheel}" ixy="0.0" ixz="0.0" iyy="${I_wheel}" iyz="0" izz="${Iz_wheel}" />
+    </inertial>
+</xacro:macro>
+
+<!-- Macro Inersia Caster -->
+<xacro:macro name="inertia_caster">
+    <inertial>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <mass value="${m3}"/>
+        <inertia ixx="${I_caster}" ixy="0.0" ixz="0.0" iyy="${I_caster}" iyz="0" izz="${I_caster}" />
+    </inertial>
+</xacro:macro>
+
+<!-- Include plugin dan konfigurasi Gazebo -->
+<xacro:include filename="$(find mobile_robot)/model/robot.gazebo" />
+
+<!-- ####################################################################### -->
+<!--                   DEFINISI LINK & JOINT                                 -->
+<!-- ####################################################################### -->
+
+<!-- Link dasar acuan di atas lantai -->
+<link name="base_footprint" />
+
+<joint name="body_link_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="body_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+</joint>
+
+<!-- Bodi Robot (Chassis DT-14) -->
+<link name="body_link">
+    <!-- Visual Bodi Utama -->
+    <visual>
+        <geometry>
+            <box size="${a} ${c} ${b}" />
+        </geometry>
+        <origin rpy="0 0 0" xyz="0 0 ${s1}"/>
+        <material name="dt14_white">
+            <color rgba="0.90 0.92 0.96 1.0"/>
+        </material>
+    </visual>
+
+    <!-- Visual Top Plate / Deck Aksen DT-14 -->
+    <visual>
+        <geometry>
+            <box size="${a * 0.92} ${c * 0.88} 0.006" />
+        </geometry>
+        <origin rpy="0 0 0" xyz="0 0 ${s1 + b/2 + 0.003}"/>
+        <material name="dt14_accent">
+            <color rgba="0.25 0.35 0.50 1.0"/>
+        </material>
+    </visual>
+
+    <collision>
+        <geometry>
+            <box size="${a} ${c} ${b}" />
+        </geometry>
+        <origin rpy="0 0 0" xyz="0 0 ${s1}"/>
+    </collision>
+
+    <xacro:inertia_body />
+</link>
+
+<!-- Roda Penggerak Kanan (wheel1) -->
+<joint name="wheel1_joint" type="continuous">
+    <parent link="body_link"/>
+    <child  link="wheel1_link" />
+    <origin xyz="${s2} ${-s4} ${r}" rpy="0 0 0" />
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="20"/>
+    <dynamics damping="0.05" friction="0.02"/>
+</joint>
+
+<link name="wheel1_link">
+    <visual>
+        <origin rpy="1.570795 0 0" xyz="0 0 0"/>
+        <geometry>
+            <cylinder length="${d}" radius="${r}"/>
+        </geometry>
+        <material name="dt14_dark_wheel">
+            <color rgba="0.12 0.12 0.12 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <origin rpy="1.570795 0 0" xyz="0 0 0"/>
+        <geometry>
+            <cylinder length="${d}" radius="${r}"/>
+        </geometry>
+    </collision>
+    <xacro:inertia_wheel />
+</link>
+
+<!-- Roda Penggerak Kiri (wheel2) -->
+<joint name="wheel2_joint" type="continuous">
+    <parent link="body_link"/>
+    <child  link="wheel2_link" />
+    <origin xyz="${s2} ${s4} ${r}" rpy="0 0 0" />
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="20"/>
+    <dynamics damping="0.05" friction="0.02"/>
+</joint>
+
+<link name="wheel2_link">
+    <visual>
+        <origin rpy="1.570795 0 0" xyz="0 0 0"/>
+        <geometry>
+            <cylinder length="${d}" radius="${r}"/>
+        </geometry>
+        <material name="dt14_dark_wheel">
+            <color rgba="0.12 0.12 0.12 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <origin rpy="1.570795 0 0" xyz="0 0 0"/>
+        <geometry>
+            <cylinder length="${d}" radius="${r}"/>
+        </geometry>
+    </collision>
+    <xacro:inertia_wheel />
+</link>
+
+<!-- Bola Caster Depan (Free Roller) -->
+<joint name="caster_front_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="caster_front_link"/>
+    <origin xyz="${s3_front} 0 ${r_c}" rpy="0 0 0"/>
+</joint>
+
+<link name="caster_front_link">
+    <visual>
+        <geometry><sphere radius="${r_c}"/></geometry>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <material name="dt14_caster">
+            <color rgba="0.30 0.30 0.32 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry><sphere radius="${r_c}"/></geometry>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+    </collision>
+    <xacro:inertia_caster />
+</link>
+
+<!-- Bola Caster Belakang (Free Roller) - Menstabilkan robot DT-14 -->
+<joint name="caster_rear_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="caster_rear_link"/>
+    <origin xyz="${s3_rear} 0 ${r_c}" rpy="0 0 0"/>
+</joint>
+
+<link name="caster_rear_link">
+    <visual>
+        <geometry><sphere radius="${r_c}"/></geometry>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <material name="dt14_caster">
+            <color rgba="0.30 0.30 0.32 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry><sphere radius="${r_c}"/></geometry>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+    </collision>
+    <xacro:inertia_caster />
+</link>
+
+<!-- Sensor IMU (pada deck atas) -->
+<joint name="imu_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.025 0 ${s1 + b/2 + 0.012}" rpy="0 0 0"/>
+</joint>
+
+<link name="imu_link">
+    <visual>
+        <geometry>
+            <cylinder radius="0.012" length="0.010"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="imu_gold">
+            <color rgba="1.0 0.65 0.1 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <cylinder radius="0.012" length="0.010"/>
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="0.005"/>
+        <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+</link>
+
+<!-- Baterai LiPo (battery_monitor.py) -->
+<joint name="battery_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="battery_link"/>
+    <origin xyz="-0.020 0 ${s1 + b/2 + 0.018}" rpy="0 0 0"/>
+</joint>
+
+<link name="battery_link">
+    <visual>
+        <geometry>
+            <box size="0.055 0.075 0.022"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="battery_blue">
+            <color rgba="0.0 0.65 0.95 1.0"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <box size="0.055 0.075 0.022"/>
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="0.050"/>
+        <inertia ixx="2e-5" ixy="0" ixz="0" iyy="2e-5" iyz="0" izz="2e-5"/>
+    </inertial>
+</link>
+
+<!-- ======================================================================= -->
+<!--             3 LAMPU INDIKATOR LED (MERAH, HIJAU, BIRU)                 -->
+<!-- ======================================================================= -->
+<!-- LED MERAH (Kanan): Menyala terus saat robot telah SELESAI misi (FINISH) -->
+<joint name="led_red_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="led_red_link"/>
+    <origin xyz="0.050 -0.035 ${s1 + b/2 + 0.008}" rpy="0 0 0"/>
+</joint>
+
+<link name="led_red_link">
+    <visual>
+        <geometry><cylinder radius="0.006" length="0.008"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="led_red_mat"><color rgba="0.90 0.10 0.10 1.0"/></material>
+    </visual>
+    <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/>
+        <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+</link>
+
+<!-- LED HIJAU (Tengah): Menyala saat ambil foto balok hijau, mati saat selesai -->
+<joint name="led_green_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="led_green_link"/>
+    <origin xyz="0.050 0.000 ${s1 + b/2 + 0.008}" rpy="0 0 0"/>
+</joint>
+
+<link name="led_green_link">
+    <visual>
+        <geometry><cylinder radius="0.006" length="0.008"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="led_green_mat"><color rgba="0.10 0.90 0.15 1.0"/></material>
+    </visual>
+    <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/>
+        <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+</link>
+
+<!-- LED BIRU (Kiri): Menyala saat ambil foto balok biru, mati saat selesai -->
+<joint name="led_blue_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="led_blue_link"/>
+    <origin xyz="0.050 0.035 ${s1 + b/2 + 0.008}" rpy="0 0 0"/>
+</joint>
+
+<link name="led_blue_link">
+    <visual>
+        <geometry><cylinder radius="0.006" length="0.008"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="led_blue_mat"><color rgba="0.10 0.45 0.95 1.0"/></material>
+    </visual>
+    <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/>
+        <inertia ixx="1e-8" ixy="0" ixz="0" iyy="1e-8" iyz="0" izz="1e-8"/>
+    </inertial>
+</link>
+
+</robot>

@@ -1,0 +1,139 @@
+# Parameter konfigurasi khusus Robot Fisik + Digital Twin DT-14 (Arena 1.5 x 1.5 m)
+
+real_camera_rectifier:
+  ros__parameters:
+    mask_left_pct: 0.14        # Tutup tepi kiri luar arena (tripod) tanpa mengubah rasio gambar
+    mask_right_pct: 0.14       # Tutup tepi kanan luar arena (tripod/kaki/celana)
+
+esp32_bridge:
+  ros__parameters:
+    esp32_ip: "192.168.0.50"   # Bisa dioverride lewat argumen launch esp32_ip:=...
+    esp32_port: 8888
+    local_port: 8889
+    send_rate_hz: 30.0
+    command_timeout_s: 0.40
+    linear_scale: 0.68
+    angular_scale: 0.72
+    max_linear_mps: 0.12
+    max_angular_rps: 1.15
+    invert_imu_yaw: false
+    esp32_imu_pid: false
+    esp32_min_pwm: 60
+    esp32_max_pwm: 135
+    no_reverse_turn: true      # Belok normal pakai 1 roda maju + 1 roda diam (saat menghindar gantian mundur-belok sikit-sikit)
+    wheel_separation_m: 0.166
+
+aruco_tracker:
+  ros__parameters:
+    auto_calibrate_yaw: false
+    accept_marker_ids: [0, 1]
+    enable_mirror_fallback: false
+    debug_every_n: 8
+    debug_width_px: 640
+    marker_yaw_offset_deg: 0.0
+    pose_filter_alpha: 0.85
+    use_imu_yaw: false
+    imu_topic: "/real/imu"
+    imu_fusion_alpha: 0.0
+    imu_realtime_publish: false
+    imu_realtime_max_hz: 50.0
+    predict_hold_s: 0.20
+    enable_yellow_tracker: true
+    yellow_as_fallback: true
+    yellow_compare_max_err_m: 0.25
+    hsv_yellow_low: [15, 50, 70]
+    hsv_yellow_high: [36, 255, 255]
+    yellow_min_area_m2: 0.0012
+    yellow_max_area_m2: 0.0250
+    yellow_yaw_offset_deg: 0.0
+    front_black_v_max: 62
+    front_black_min_area_m2: 0.00050
+    arena_bounds_m: [0.33, 1.79, 0.36, 1.66]
+
+object_detector:
+  ros__parameters:
+    publish_hz: 30.0
+    # Rentang HSV dilonggarkan untuk pencahayaan ruangan nyata (termasuk hijau agak redup)
+    hsv_blue_low: [95, 148, 60]
+    hsv_blue_high: [135, 255, 255]
+    hsv_green_low: [35, 42, 35]
+    hsv_green_high: [92, 255, 255]
+    hsv_red1_low: [0, 58, 55]
+    hsv_red1_high: [12, 255, 255]
+    hsv_red2_low: [160, 55, 55]
+    hsv_red2_high: [180, 255, 255]
+    # Parameter deteksi untuk arena nyata (tanpa kalibrasi peregangan)
+    min_blob_area_m2: 0.00024
+    pair_min_m: 0.08
+    pair_max_m: 0.48
+    box_min_dim_m: 0.05
+    box_min_aspect: 0.95
+    box_min_area_ratio: 0.45
+    only_detected_gates: true
+    order_from_robot: true
+    auto_gate_direction: true
+    lock_gates_on_start: true
+    obstacle_clearance_m: 0.130
+    arena_bounds_m: [0.33, 1.79, 0.36, 1.66]
+    robot_mask_radius_m: 0.090
+
+gate_navigator:
+  ros__parameters:
+    v_max: 0.085               # Maju lebih pelan & tenang agar mudah dikontrol dan tidak bablas
+    v_leg: 0.080
+    w_max: 0.82
+    lookahead_m: 0.10
+    pose_timeout_s: 0.65
+    replan_move_m: 0.08
+    min_gate_gap_m: 0.14
+    use_gt_fallback: false
+    allow_blind_start_pose: false
+    only_detected_gates: true
+    sequential_gates: true
+    lock_gates_on_start: true
+    stop_at_gate_center: true  # Checkpoint berhenti tepat di tengah setiap pasang merah-hijau (tanpa melewati exit_pt)
+    gate_center_tol_m: 0.055   # Radius tiba di titik tengah merah-hijau (5.5 cm)
+    gate_dwell_s: 1.0          # Berhenti diam 1.0 detik tepat di tengah checkpoint sebelum lanjut
+    stop_after_gates: false    # Set true jika ingin misi selesai tepat di checkpoint ke-10 (tanpa ke OBJ-11/Finish)
+    curved_gate_paths: false   # Matikan lengkung Bezier (tanpa encoder lebih stabil jalur lurus patah-patah / siku L)
+    curve_arc_m: 0.15
+    l_shape_gate_paths: true   # Jalur siku L patah-patah (2 segmen lurus) untuk jarak jauh agar masuk lurus ke tengah gerbang
+    l_path_min_dist_m: 0.28    # Aktifkan siku L bila jarak gate > 0.28 m
+    # Belok pelan patah-patah sedikit (0.10-0.13s belok lembut -> 0.16s jeda) agar stabil tanpa encoder
+    stop_go_turns: true
+    turn_enter_deg: 28.0
+    turn_exit_deg: 16.0
+    turn_pause_s: 0.12
+    turn_step_s: 0.13
+    turn_step_pause_s: 0.16
+    min_turn_w: 0.65
+    drive_step_s: 0.30
+    drive_pause_s: 0.12
+    # Batas jarak aman disesuaikan dimensi robot 15x15 cm (sisi roda + bola 1.8 cm = 9.3 cm, sudut = 12.4 cm)
+    obstacle_clearance_m: 0.128
+    target_ball_clearance_m: 0.098
+    safety_stop_dist_m: 0.118
+    safety_steer_gain: 1.25
+    arena_bounds_m: [0.33, 1.79, 0.36, 1.66]
+    # PID Navigasi + Cross-Track Error (CTE) lembut agar tidak berosilasi kanan-kiri
+    pid_kp: 1.85
+    pid_ki: 0.18
+    pid_kd: 0.25
+    cte_kp: 1.80
+    cte_ki: 0.18
+    align_kp: 1.40
+    align_ki: 0.25
+    align_kd: 0.18
+
+gz_twin_follower:
+  ros__parameters:
+    control_rate_hz: 30.0
+    feedforward_linear_scale: 1.05
+    feedforward_angular_scale: 1.05
+    linear_correction_kp: 3.60
+    heading_correction_kp: 3.80
+    yaw_correction_kp: 2.20
+    max_linear_mps: 0.45
+    max_angular_rps: 3.20
+    position_deadband_m: 0.012
+    yaw_deadband_deg: 3.0

@@ -1,0 +1,126 @@
+# =====================================================================
+#  Definisi lapangan "Coast Guard ASV" versi robot beroda (skala kecil)
+#  Sumber kebenaran tunggal: dipakai oleh generator world, RViz marker,
+#  navigator, mission manager, dan image capture.
+#
+#  Koordinat frame `map`: origin di pojok KIRI-BAWAH lapangan, +x kanan,
+#  +y atas (sama seperti gambar soal).  Gazebo world origin = pusat lapangan.
+#  Satuan "du" (design unit) = satuan gambar soal (lapangan 30 x 30).
+# =====================================================================
+field:
+  size_m: 6.0              # lapangan persegi 6 x 6 m  -> skala 0.2 m per du
+  design_size: 30.0
+  wall_height_m: 0.15
+  wall_thickness_m: 0.05
+  grid_cells: 5            # grid A..E x 1..5 seperti tampilan monitoring
+  floor_rgba: [0.86, 0.80, 0.70, 1.0]   # Tema Coastal Beach: Pasir pantai hangat (Golden Beach Sand)
+  grid_rgba:  [0.72, 0.60, 0.48, 0.85]  # Garis koral terakota lembut pesisir
+
+theme:
+  name: coastal_beach_sand
+  title: "Coastal Beach Sand (Coast Guard Theme)"
+  wall_rgba: [0.15, 0.22, 0.30, 1.0]       # Dinding Navy Maritim Coast Guard
+  wall_cap_rgba: [0.90, 0.84, 0.72, 1.0]   # List atas aksen pasir keemasan
+  corner_rgba: [0.98, 0.45, 0.10, 1.0]     # Tiang sudut oranye keselamatan rescue
+  outside_rgba: [0.94, 0.94, 0.96, 1.0]    # Lantai area luar lapangan putih bersih
+
+robot:
+  width_m: 0.20            # lebar total roda-ke-roda (dari URDF)
+  half_width_m: 0.10
+  front_m: 0.065           # jarak poros roda -> muka depan badan (DT-14: 6.5 cm)
+  marker_id: 1             # ArUco di atas robot
+  marker_size_m: 0.09      # sisi plane marker ArUco (9 cm, pas di atas dek tanpa menggantung)
+  marker_world_z_m: 0.131  # tinggi marker dari lantai (roda 0.0345 + dek 0.0965)
+  marker_forward_offset_m: -0.010  # marker berada 1.0 cm di belakang poros roda agar memberi ruang untuk LED
+  marker_yaw_offset_deg: -90.0     # nilai awal; di simulasi dikalibrasi otomatis
+
+aruco:                     # hanya marker di atas ROBOT (lapangan tidak punya ArUco)
+  dictionary: DICT_4X4_50
+
+camera:                    # kamera overhead (tegak lurus ke bawah, di pusat lapangan)
+  coverage_m: 6.8          # sisi area yang terlihat di lantai (lapangan persegi 6x6m + margin luas)
+  width_px: 1280
+  height_px: 1280          # Rasio 1:1 persegi agar seluruh 4 sisi lapangan terlihat penuh
+  hfov_rad: 1.05
+  update_rate_hz: 10
+
+gate:
+  gap_m: 0.60              # jarak pusat bola merah <-> hijau (robot 0.20 m => sisa lega ~0.13 m tiap sisi)
+  ball_radius_m: 0.07
+  approach_m: 0.12         # titik pra/pasca-gerbang di sepanjang normal gerbang
+
+# Objek 13 = 3 BOLA BIRU berjajar (start & finish), seperti gambar soal.
+#  - START : robot di sisi KANAN (timur) bola tengah, menghadap utara.
+#  - FINISH: robot berhenti TEPAT DI DEPAN bola tengah (dari barat), menghadap bola.
+finish:
+  number: 13
+  center_du: [23.5, 3.4]        # posisi bola TENGAH
+  column_yaw_deg: 90            # arah jajaran 3 bola (90 = utara-selatan)
+  ball_radius_m: 0.07
+  ball_spacing_m: 0.30
+  height_m: 0.15
+  start_offset_m: [0.38, 0.0]   # posisi start relatif bola tengah (kanan)
+  start_heading_deg: 90
+  gap_m: 0.10                   # celah muka robot -> permukaan bola saat finish
+  tolerance_m: 0.07
+
+# Posisi di bawah hanya nilai awal: saat simulasi jalan, posisi sebenarnya dibaca dari kamera overhead,
+# jadi objek boleh digeser di Gazebo.
+#  Objek 11 (biru): robot lewat di sisi LUAR loop.   Objek 12 (hijau): robot lewat di sisi DALAM loop.
+mission:
+  side_gap_m: 0.10              # celah badan robot <-> sisi objek saat berdampingan
+  side_radius_m: 0.60           # jarak pusat robot-pusat objek maks. untuk dianggap berdampingan
+
+mission_boxes:
+  underwater_imaging:           # objek BIRU = nomor 11
+    number: 11
+    color: blue
+    side: outer                 # robot lewat di luar loop
+    center_du: [6.0, 6.5]
+    size_m: [0.50, 0.25]
+    height_m: 0.12
+    yaw_deg: 0
+  surface_imaging:              # objek HIJAU = nomor 12
+    number: 12
+    color: green
+    side: inner                 # robot lewat di dalam loop
+    center_du: [12.0, 4.75]
+    size_m: [0.50, 0.25]
+    height_m: 0.12
+    yaw_deg: 0
+
+# 10 pasang gerbang, urutan dilalui robot (berlawanan jarum jam).
+# Hijau selalu di sisi kanan arah jalan robot (sesuai gambar: hijau di luar).
+gates:
+  - {red_du: [24.4, 9.68],  green_du: [26.2, 9.64]}    # 1  kanan, ke utara
+  - {red_du: [23.4, 13.0],  green_du: [25.2, 12.9]}    # 2
+  - {red_du: [24.7, 16.05], green_du: [26.4, 15.7]}    # 3
+  - {red_du: [18.17, 22.1], green_du: [18.17, 23.9]}   # 4  atas, ke barat
+  - {red_du: [16.4, 22.1],  green_du: [16.4, 23.9]}    # 5
+  - {red_du: [14.47, 22.1], green_du: [14.47, 23.9]}   # 6
+  - {red_du: [12.64, 22.1], green_du: [12.64, 23.9]}   # 7
+  - {red_du: [5.56, 18.07], green_du: [3.79, 18.4]}    # 8  kiri, ke selatan
+  - {red_du: [4.05, 14.98], green_du: [2.28, 15.0]}    # 9
+  - {red_du: [3.89, 11.99], green_du: [2.09, 11.74]}   # 10
+
+# Rute STATIS: start -> gerbang 1..10. `start` = posisi start robot, `gate: N` = pra/tengah/pasca gerbang N.
+# Setelah gerbang 10, navigator merencanakan rute DINAMIS ke objek 11 (biru), 12 (hijau), lalu 13 (finish)
+# berdasarkan posisi objek yang terdeteksi kamera. Tidak ada garis lintasan yang digambar di lapangan.
+waypoints_du:
+  - start
+  - [25.4, 6.4]
+  - {gate: 1}
+  - {gate: 2}
+  - {gate: 3}
+  - [25.2, 19.6]
+  - [23.2, 22.1]
+  - [20.8, 23.0]
+  - {gate: 4}
+  - {gate: 5}
+  - {gate: 6}
+  - {gate: 7}
+  - [9.2, 21.9]
+  - [6.4, 20.4]
+  - {gate: 8}
+  - {gate: 9}
+  - {gate: 10}

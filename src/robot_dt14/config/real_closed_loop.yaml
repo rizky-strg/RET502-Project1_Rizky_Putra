@@ -1,0 +1,26 @@
+gazebo_real_follower:
+  ros__parameters:
+    control_rate_hz: 30.0
+    real_pose_timeout_s: 0.70
+    sim_pose_timeout_s: 0.70
+    real_cmd_timeout_s: 0.35
+
+    feedforward_linear_scale: 1.10
+    feedforward_angular_scale: 1.10
+
+    linear_correction_kp: 4.80
+    heading_correction_kp: 4.20
+    yaw_correction_kp: 2.40
+
+    max_linear_correction_mps: 0.50
+    max_angular_correction_rps: 3.20
+
+    max_linear_mps: 0.55
+    max_angular_rps: 4.00
+
+    position_deadband_m: 0.005
+    yaw_deadband_deg: 2.0
+    drive_heading_limit_deg: 70.0
+
+    max_linear_accel_mps2: 4.50
+    max_angular_accel_rps2: 16.00

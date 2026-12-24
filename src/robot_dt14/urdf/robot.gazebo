@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<!-- ######################################################### -->
+<!-- GAZEBO HARMONIC CONFIGURATION FOR DIFFERENTIAL DRIVE ROBOT -->
+<!-- Parameter fisika & plugin disesuaikan untuk robot DT-14    -->
+<!-- ######################################################### -->
+<robot>
+
+<!-- Sifat Material & Gesekan Bodi -->
+<gazebo reference="body_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <material>Gazebo/White</material>
+</gazebo>
+
+<gazebo reference="led_red_link">
+    <material>Gazebo/Red</material>
+</gazebo>
+<gazebo reference="led_green_link">
+    <material>Gazebo/Green</material>
+</gazebo>
+<gazebo reference="led_blue_link">
+    <material>Gazebo/Blue</material>
+</gazebo>
+
+<!-- Sifat Roda Penggerak Kanan (Traction tinggi agar tidak selip) -->
+<gazebo reference="wheel1_link">
+    <mu1>2.5</mu1>
+    <mu2>2.5</mu2>
+    <kp>1000000.0</kp>
+    <kd>1.0</kd>
+    <material>Gazebo/DarkGrey</material>
+</gazebo>
+
+<!-- Sifat Roda Penggerak Kiri (Traction tinggi agar tidak selip) -->
+<gazebo reference="wheel2_link">
+    <mu1>2.5</mu1>
+    <mu2>2.5</mu2>
+    <kp>1000000.0</kp>
+    <kd>1.0</kd>
+    <material>Gazebo/DarkGrey</material>
+</gazebo>
+
+<!-- Caster Depan (Friksi sangat rendah sebagai free roller) -->
+<gazebo reference="caster_front_link">
+    <mu1>0.01</mu1>
+    <mu2>0.01</mu2>
+    <kp>1000000.0</kp>
+    <kd>1.0</kd>
+    <material>Gazebo/Grey</material>
+</gazebo>
+
+<!-- Caster Belakang (Friksi sangat rendah sebagai free roller) -->
+<gazebo reference="caster_rear_link">
+    <mu1>0.01</mu1>
+    <mu2>0.01</mu2>
+    <kp>1000000.0</kp>
+    <kd>1.0</kd>
+    <material>Gazebo/Grey</material>
+</gazebo>
+
+<gazebo>
+  <!-- Plugin Differential Drive Gazebo Harmonic (Dimensi DT-14: track 0.166m, radius 0.03445m) -->
+  <plugin filename="gz-sim-diff-drive-system"
+          name="gz::sim::systems::DiffDrive">
+    <left_joint>wheel2_joint</left_joint>
+    <right_joint>wheel1_joint</right_joint>
+    <wheel_separation>0.166</wheel_separation>
+    <wheel_radius>0.03445</wheel_radius>
+    <topic>cmd_vel</topic>
+    <odom_topic>odom</odom_topic>
+    <tf_topic>tf</tf_topic>
+    <frame_id>odom</frame_id>
+    <child_frame_id>base_footprint</child_frame_id>
+    <use_sim_time>true</use_sim_time>
+  </plugin>
+
+  <!-- Plugin Joint State Publisher untuk roda -->
+  <plugin filename="gz-sim-joint-state-publisher-system"
+          name="gz::sim::systems::JointStatePublisher">
+    <topic>joint_states</topic>
+    <joint_name>wheel2_joint</joint_name>
+    <joint_name>wheel1_joint</joint_name>
+  </plugin>
+</gazebo>
+
+<!-- Sensor IMU -->
+<gazebo reference="imu_link">
+  <sensor name="imu_sensor" type="imu">
+    <always_on>true</always_on>
+    <update_rate>100</update_rate>
+    <visualize>true</visualize>
+    <topic>imu</topic>
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+  </sensor>
+</gazebo>
+
+</robot>

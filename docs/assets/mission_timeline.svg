@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="1200" height="185" role="img" aria-label="DT-14 Mission Execution and LED Telemetry Timeline">
+  <defs>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="30%" stop-color="#38BDF8"/>
+      <stop offset="65%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="185" rx="12" fill="#0B132B" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="32" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#E2E8F0" letter-spacing="0.8">
+    VERIFIED MISSION TELEMETRY &amp; LED STATE TIMELINE (RUN 22 DES 2026 • TOTAL 83 DETIK)
+  </text>
+
+  <!-- Connecting Line -->
+  <line x1="120" y1="86" x2="1080" y2="86" stroke="url(#lineGrad)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Node 1: t=0s -->
+  <g transform="translate(120, 86)">
+    <circle r="18" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+    <text y="5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#F8FAFC">0s</text>
+    <text y="-30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#CBD5E1">IDLE → GATES</text>
+    <text y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">Start (19:22:32)</text>
+    <text y="54" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">X=5.08m, Y=0.68m</text>
+    <text y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">LED: OFF</text>
+  </g>
+
+  <!-- Node 2: 0-61s -->
+  <g transform="translate(360, 86)">
+    <circle r="18" fill="#0F2942" stroke="#38BDF8" stroke-width="3"/>
+    <text y="5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#E0F2FE">10/10</text>
+    <text y="-30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#38BDF8">GATES PHASE</text>
+    <text y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">10 Gerbang Bola</text>
+    <text y="54" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">A* + Chaikin + Pure Pursuit</text>
+    <text y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">LED: OFF</text>
+  </g>
+
+  <!-- Node 3: t=61s -->
+  <g transform="translate(600, 86)">
+    <circle r="18" fill="#0C2D48" stroke="#3B82F6" stroke-width="3"/>
+    <text y="5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#DBEAFE">61s</text>
+    <text y="-30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#60A5FA">OBJ_11_AT</text>
+    <text y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">Objek 11 (19:23:33)</text>
+    <text y="54" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Sisi Luar + Capture</text>
+    <text y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#60A5FA">● LED BIRU</text>
+  </g>
+
+  <!-- Node 4: t=70s -->
+  <g transform="translate(840, 86)">
+    <circle r="18" fill="#0A2E1D" stroke="#22C55E" stroke-width="3"/>
+    <text y="5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#DCFCE7">70s</text>
+    <text y="-30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#4ADE80">OBJ_12_AT</text>
+    <text y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">Objek 12 (19:23:42)</text>
+    <text y="54" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Sisi Dalam + Capture</text>
+    <text y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#4ADE80">● LED HIJAU</text>
+  </g>
+
+  <!-- Node 5: t=83s -->
+  <g transform="translate(1080, 86)">
+    <circle r="18" fill="#3B0D12" stroke="#EF4444" stroke-width="3"/>
+    <text y="5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#FEE2E2">83s</text>
+    <text y="-30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#F87171">DONE (DOCK)</text>
+    <text y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8FAFC">Finish (19:23:55)</text>
+    <text y="54" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94A3B8">Depan Bola Tengah #13</text>
+    <text y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#F87171">● LED MERAH</text>
+  </g>
+</svg>

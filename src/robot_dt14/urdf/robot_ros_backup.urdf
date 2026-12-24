@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  robot_ros.urdf
+  Adapted from the SolidWorks export supplied by the user.
+
+  Coordinate convention used by the simulation:
+    +X = robot forward
+    +Y = robot left
+    +Z = up
+
+  The original SolidWorks mesh frame is rotated +90 deg about Z and translated
+  so the visual model is centred on the differential-drive axle.
+-->
+<robot name="robot_ros">
+
+  <!-- Root frame retained as "base" for compatibility with the existing
+       digital-twin TF and navigation nodes. -->
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
+    </inertial>
+  </link>
+
+  <!-- Main SolidWorks body. -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <mass value="0.42272"/>
+      <inertia
+        ixx="0.00055" ixy="0" ixz="0"
+        iyy="0.00048" iyz="0"
+        izz="0.00078"/>
+    </inertial>
+
+    <visual name="solidworks_body_visual">
+      <!-- Imported body bounds after this transform:
+           X = -0.065..0.065 m, Y = -0.076..0.076 m,
+           Z = -0.0185..0.0885 m relative to the wheel axle. -->
+      <origin xyz="-0.185923 -0.055956 -0.0155" rpy="0 0 1.57079632679"/>
+      <geometry>
+        <mesh filename="package://robot_dt14/meshes/robot_ros_base_link.STL"/>
+      </geometry>
+      <material name="body_white">
+        <color rgba="0.88 0.90 0.94 1"/>
+      </material>
+    </visual>
+
+    <!-- A simple collision box is more stable than a detailed STL collision. -->
+    <collision name="body_collision">
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.130 0.152 0.100"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_to_base_link" type="fixed">
+    <parent link="base"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Left drive wheel. The imported cylinder axis is X; the visual is rotated
+       so its axle is the ROS Y axis. -->
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.021399"/>
+      <inertia ixx="8.63e-6" ixy="0" ixz="0" iyy="1.46e-5" iyz="0" izz="8.63e-6"/>
+    </inertial>
+    <visual name="left_wheel_visual">
+      <origin xyz="0 -0.015 0" rpy="0 0 1.57079632679"/>
+      <geometry>
+        <mesh filename="package://robot_dt14/meshes/robot_ros_left_wheel.STL"/>
+      </geometry>
+      <material name="wheel_dark"><color rgba="0.08 0.08 0.08 1"/></material>
+    </visual>
+    <collision name="left_wheel_collision">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.03445" length="0.030"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.083 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- Right drive wheel. -->
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.021399"/>
+      <inertia ixx="8.63e-6" ixy="0" ixz="0" iyy="1.46e-5" iyz="0" izz="8.63e-6"/>
+    </inertial>
+    <visual name="right_wheel_visual">
+      <origin xyz="0 0.015 0" rpy="0 0 1.57079632679"/>
+      <geometry>
+        <mesh filename="package://robot_dt14/meshes/robot_ros_right_wheel.STL"/>
+      </geometry>
+      <material name="wheel_dark"/>
+    </visual>
+    <collision name="right_wheel_collision">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.03445" length="0.030"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.083 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- Low-friction support casters prevent a two-wheel robot from tipping while
+       keeping differential-drive behaviour. -->
+  <link name="front_caster">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="4e-7" ixy="0" ixz="0" iyy="4e-7" iyz="0" izz="4e-7"/>
+    </inertial>
+    <visual><geometry><sphere radius="0.012"/></geometry><material name="caster_gray"><color rgba="0.25 0.25 0.28 1"/></material></visual>
+    <collision><geometry><sphere radius="0.012"/></geometry></collision>
+  </link>
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base"/><child link="front_caster"/>
+    <origin xyz="0.047 0 -0.02245" rpy="0 0 0"/>
+  </joint>
+
+  <link name="rear_caster">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="4e-7" ixy="0" ixz="0" iyy="4e-7" iyz="0" izz="4e-7"/>
+    </inertial>
+    <visual><geometry><sphere radius="0.012"/></geometry><material name="caster_gray"/></visual>
+    <collision><geometry><sphere radius="0.012"/></geometry></collision>
+  </link>
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base"/><child link="rear_caster"/>
+    <origin xyz="-0.047 0 -0.02245" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Simulated IMU. -->
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/><child link="imu_link"/>
+    <origin xyz="0 0 0.075" rpy="0 0 0"/>
+  </joint>
+
+  <!-- AprilTag ID 3 used by the overhead camera to locate and orient the robot.
+       The marker lies horizontally with +Z normal. In digital_twin.yaml,
+       robot_front_edge=1; therefore the marker's canonical right edge points
+       toward robot +X. -->
+  <link name="apriltag_3_link">
+    <visual name="apriltag_3_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robot_dt14/meshes/markers/apriltag_3.dae" scale="0.075 0.075 0.075"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="apriltag_3_joint" type="fixed">
+    <parent link="base_link"/><child link="apriltag_3_link"/>
+    <origin xyz="0.010 0 0.091" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Gazebo contact properties. -->
+  <gazebo reference="left_wheel">
+    <mu1>2.5</mu1><mu2>2.5</mu2><kp>1000000</kp><kd>1</kd>
+  </gazebo>
+  <gazebo reference="right_wheel">
+    <mu1>2.5</mu1><mu2>2.5</mu2><kp>1000000</kp><kd>1</kd>
+  </gazebo>
+  <gazebo reference="front_caster">
+    <mu1>0.02</mu1><mu2>0.02</mu2><kp>1000000</kp><kd>1</kd>
+  </gazebo>
+  <gazebo reference="rear_caster">
+    <mu1>0.02</mu1><mu2>0.02</mu2><kp>1000000</kp><kd>1</kd>
+  </gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <topic>/imu</topic>
+    </sensor>
+  </gazebo>
+
+  <!-- Gazebo Harmonic model systems. -->
+  <gazebo>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.166</wheel_separation>
+      <wheel_radius>0.03445</wheel_radius>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <publish_wheel_tf>false</publish_wheel_tf>
+      <publish_wheel_joint_state>false</publish_wheel_joint_state>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_model_pose>true</publish_model_pose>
+      <publish_link_pose>false</publish_link_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_sensor_pose>false</publish_sensor_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <static_publisher>false</static_publisher>
+      <update_frequency>30</update_frequency>
+    </plugin>
+  </gazebo>
+</robot>

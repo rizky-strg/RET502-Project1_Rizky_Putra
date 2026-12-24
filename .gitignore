@@ -1,0 +1,14 @@
+# Hasil build colcon (dibuat ulang saat build)
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor & sistem
+.vscode/
+.idea/
+*.swp
+.DS_Store

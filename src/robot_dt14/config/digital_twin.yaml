@@ -1,0 +1,143 @@
+overhead_tracker:
+  ros__parameters:
+    image_topic: /overhead_camera/image_raw
+
+    # Area map dihitung tepat dari titik tengah AprilTag:
+    # ID 1 = kiri atas = (0.0, 1.3)
+    # ID 2 = kanan bawah = (1.8, 0.0)
+    field_width_m: 1.8
+    field_height_m: 1.3
+
+    # 300 px/m pada kedua sumbu agar ukuran fisik balok tetap proporsional.
+    rectified_width_px: 540
+    rectified_height_px: 390
+    grid_resolution_m: 0.01
+
+    robot_radius_m: 0.09
+    safety_margin_m: 0.040
+
+    # AprilTag tag36h11: ID 1 = top-left, ID 2 = bottom-right, ID 3 = robot.
+    robot_marker_id: 3
+    diagonal_marker_ids: [1, 2]
+    apriltag_dictionary: DICT_APRILTAG_36h11
+    robot_front_edge: 1
+    use_corner_markers: true
+    rectangle_mirror: false
+    lock_homography: true
+    field_tag_detection_scale: 2.0
+    fixed_corners_px: [0.0, 0.0, 1279.0, 0.0, 1279.0, 719.0, 0.0, 719.0]
+
+    # TARGET KUNING berbentuk silinder tipis diameter 19 cm.
+    target_hsv_low: [18, 80, 80]
+    target_hsv_high: [40, 255, 255]
+    target_min_area_px: 1200.0
+    target_max_area_px: 4500.0
+    target_min_circularity: 0.60
+    target_min_radius_px: 18.0
+    target_max_radius_px: 38.0
+
+    # OBSTACLE BALOK MERAH 31 x 5 x 5 cm.
+    # HSV di bawah hanya nilai awal dan akan dituning dari frame kamera overhead real.
+    obstacle_hsv_low_1: [0, 100, 35]
+    obstacle_hsv_high_1: [12, 255, 255]
+    obstacle_hsv_low_2: [168, 100, 35]
+    obstacle_hsv_high_2: [180, 255, 255]
+
+    obstacle_nominal_length_m: 0.31
+    obstacle_nominal_width_m: 0.05
+    obstacle_min_length_m: 0.22
+    obstacle_max_length_m: 0.40
+    obstacle_min_width_m: 0.025
+    obstacle_max_width_m: 0.10
+    obstacle_min_fill_ratio: 0.45
+    obstacle_min_area_px: 350.0
+    obstacle_max_area_px: 3000.0
+    max_obstacles: 5
+
+    obstacle_cell_ratio: 0.20
+    marker_clearance_m: 0.05
+
+    # Hanya piksel di dalam rectangle yang dibentuk dari pusat ID 1 dan ID 2.
+    strict_field_roi: true
+    field_detection_margin_m: 0.0
+
+    target_robot_exclusion_radius_m: 0.10
+    obstacle_robot_exclusion_radius_m: 0.04
+
+    display_debug_window: false
+    rectified_marker_fallback: false
+    debug_publish_every_n_frames: 4
+    robot_pose_filter_alpha: 0.65
+    map_frame: map
+    actual_base_frame: actual_base_link
+
+astar_planner:
+  ros__parameters:
+    replan_period_s: 0.40
+    occupied_threshold: 50
+    path_frame: map
+    fallback_erode_cells: 0
+
+path_controller:
+  ros__parameters:
+    control_rate_hz: 20.0
+
+    # Kecepatan maju dan putar sekarang benar-benar dipisahkan.
+    max_linear_mps: 0.025
+    max_angular_rps: 0.18
+
+    # ALIGN: rotate di tempat, lalu melambat ketika error yaw mengecil.
+    align_angular_kp: 0.55
+    align_min_angular_rps: 0.08
+    align_enter_deg: 15.0
+    align_exit_deg: 5.0
+    align_settle_s: 0.20
+    turn_pulse_on_min_s: 0.05
+    turn_pulse_on_max_s: 0.10
+    turn_pulse_period_s: 0.28
+
+    # DRIVE: koreksi kecil sambil maju, tidak langsung full speed.
+    angular_kp: 0.55
+    steering_deadband_deg: 3.0
+    max_drive_angular_rps: 0.08
+    drive_full_speed_error_deg: 3.0
+    drive_stop_error_deg: 15.0
+    max_linear_accel_mps2: 0.06
+    max_linear_decel_mps2: 0.12
+
+    lookahead_m: 0.12
+    goal_tolerance_m: 0.070
+    heading_filter_alpha: 0.25
+    pose_timeout_s: 1.0
+    path_timeout_s: 1.5
+    status_grace_s: 0.80
+    enabled_on_start: false
+
+esp32_udp_bridge:
+  ros__parameters:
+    esp32_ip: 192.168.0.50
+    esp32_port: 8888
+    send_rate_hz: 20.0
+    command_timeout_s: 0.35
+
+gazebo_pose_sync:
+  ros__parameters:
+    world_name: main_world
+    target_entity: target
+    robot_entity: robot
+    obstacle_entity_prefix: dynamic_obstacle_
+    obstacle_pool_size: 5
+
+    # Gazebo memakai pusat lapangan sebagai (0,0).
+    gazebo_origin_x: -0.90
+    gazebo_origin_y: -0.65
+
+    target_z: 0.035
+    robot_z: 0.055
+    obstacle_z: 0.055
+    target_update_threshold_m: 0.020
+    obstacle_update_threshold_m: 0.010
+    obstacle_yaw_threshold_deg: 2.0
+    sync_robot_initial_pose: true
+    continuous_robot_sync: false
+    sync_rate_hz: 5.0

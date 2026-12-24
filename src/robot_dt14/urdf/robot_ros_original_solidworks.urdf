@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="robot_ros">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.05593 -0.18658 0.05604"
+        rpy="0 0 0" />
+      <mass
+        value="0.42272" />
+      <inertia
+        ixx="0.0004026"
+        ixy="-8.1264E-08"
+        ixz="-8.2936E-11"
+        iyy="0.00030355"
+        iyz="-3.695E-07"
+        izz="0.00068819" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_ros/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_ros/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="right wheel">
+    <inertial>
+      <origin
+        xyz="-0.018128 2.5404E-07 2.2253E-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.021399" />
+      <inertia
+        ixx="1.4511E-05"
+        ixy="3.5987E-11"
+        ixz="-3.5773E-11"
+        iyy="8.6254E-06"
+        iyz="4.167E-11"
+        izz="8.6269E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_ros/meshes/right wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.29804 0.29804 0.29804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_ros/meshes/right wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="link_right-wheel"
+    type="continuous">
+    <origin
+      xyz="-0.012044 -0.21382 0.07475"
+      rpy="-1.2386 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right wheel" />
+    <axis
+      xyz="1 0 0" />
+  </joint>
+  <link
+    name="left_wheel">
+    <inertial>
+      <origin
+        xyz="0.018128 -2.5386E-07 2.2345E-08"
+        rpy="0 0 0" />
+      <mass
+        value="0.021399" />
+      <inertia
+        ixx="1.4511E-05"
+        ixy="3.6001E-11"
+        ixz="3.5754E-11"
+        iyy="8.6254E-06"
+        iyz="-4.1673E-11"
+        izz="8.6269E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_ros/meshes/left_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.29804 0.29804 0.29804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_ros/meshes/left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="link_left_wheel"
+    type="continuous">
+    <origin
+      xyz="0.12396 -0.21382 0.07475"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_wheel" />
+    <axis
+      xyz="-1 0 0" />
+  </joint>
+</robot>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="field">
+  <link name="field">
+    <inertial>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <mass value="10.0"/>
+      <inertia ixx="1.20" ixy="0" ixz="0" iyy="1.70" iyz="0" izz="2.85"/>
+    </inertial>
+
+    <!-- Area presisi antarpusat AprilTag = 1.80 x 1.30 m. -->
+    <visual name="floor_visual">
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry><box size="2.00 1.50 0.02"/></geometry>
+      <material name="floor_green"><color rgba="0.15 0.55 0.15 1"/></material>
+    </visual>
+    <collision name="floor_collision">
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry><box size="2.12 1.62 0.02"/></geometry>
+    </collision>
+
+    <!-- Dinding pengaman berada 12 cm di luar batas pusat AprilTag. -->
+    <visual name="east_wall_visual">
+      <origin xyz="1.04 0 0.08" rpy="0 0 0"/>
+      <geometry><box size="0.04 1.62 0.12"/></geometry>
+      <material name="wall_dark_gray"><color rgba="0.25 0.25 0.28 1"/></material>
+    </visual>
+    <collision name="east_wall_collision">
+      <origin xyz="1.04 0 0.08" rpy="0 0 0"/>
+      <geometry><box size="0.04 1.62 0.12"/></geometry>
+    </collision>
+
+    <visual name="west_wall_visual">
+      <origin xyz="-1.04 0 0.08" rpy="0 0 0"/>
+      <geometry><box size="0.04 1.62 0.12"/></geometry>
+      <material name="wall_dark_gray"><color rgba="0.25 0.25 0.28 1"/></material>
+    </visual>
+    <collision name="west_wall_collision">
+      <origin xyz="-1.04 0 0.08" rpy="0 0 0"/>
+      <geometry><box size="0.04 1.62 0.12"/></geometry>
+    </collision>
+
+    <visual name="north_wall_visual">
+      <origin xyz="0 0.79 0.08" rpy="0 0 0"/>
+      <geometry><box size="2.12 0.04 0.12"/></geometry>
+      <material name="wall_dark_gray"><color rgba="0.25 0.25 0.28 1"/></material>
+    </visual>
+    <collision name="north_wall_collision">
+      <origin xyz="0 0.79 0.08" rpy="0 0 0"/>
+      <geometry><box size="2.12 0.04 0.12"/></geometry>
+    </collision>
+
+    <visual name="south_wall_visual">
+      <origin xyz="0 -0.79 0.08" rpy="0 0 0"/>
+      <geometry><box size="2.12 0.04 0.12"/></geometry>
+      <material name="wall_dark_gray"><color rgba="0.25 0.25 0.28 1"/></material>
+    </visual>
+    <collision name="south_wall_collision">
+      <origin xyz="0 -0.79 0.08" rpy="0 0 0"/>
+      <geometry><box size="2.12 0.04 0.12"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ID 1 dan ID 2 berada tepat pada ujung diagonal area map. -->
+  <link name="apriltag_field_1">
+    <visual><geometry><mesh filename="package://robot_dt14/meshes/markers/apriltag_1.dae" scale="0.120 0.120 0.120"/></geometry></visual>
+  </link>
+  <joint name="apriltag_field_1_joint" type="fixed">
+    <parent link="field"/><child link="apriltag_field_1"/>
+    <origin xyz="-0.90 0.65 0.040" rpy="0 0 0"/>
+  </joint>
+
+  <link name="apriltag_field_2">
+    <visual><geometry><mesh filename="package://robot_dt14/meshes/markers/apriltag_2.dae" scale="0.120 0.120 0.120"/></geometry></visual>
+  </link>
+  <joint name="apriltag_field_2_joint" type="fixed">
+    <parent link="field"/><child link="apriltag_field_2"/>
+    <origin xyz="0.90 -0.65 0.040" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo><static>true</static></gazebo>
+</robot>

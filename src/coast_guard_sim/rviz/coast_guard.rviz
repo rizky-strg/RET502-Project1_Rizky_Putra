@@ -1,0 +1,170 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Course1
+        - /Robot1
+      Splitter Ratio: 0.5
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Lapangan
+      Namespaces:
+        {}
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /course/markers
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: Robot
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: false
+      Name: TF
+      Show Axes: true
+      Show Names: false
+      Value: false
+    - Class: rviz_default_plugins/Path
+      Alpha: 1
+      Buffer Length: 1
+      Color: 255; 215; 0
+      Enabled: true
+      Head Diameter: 0.1
+      Head Length: 0.15
+      Length: 0.3
+      Line Style: Billboards
+      Line Width: 0.04
+      Name: Planned Path (Jalur Rencana)
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0.03
+      Pose Color: 255; 85; 0
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.05
+      Shaft Length: 0.1
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /navigator/planned_path
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Webcam View Atas (Vision)
+      Normalize Range: true
+      Topic:
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /overhead_camera/annotated
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: false
+      Name: Kamera overhead
+      Normalize Range: true
+      Topic:
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /overhead_camera/image_raw
+      Value: false
+    - Class: rviz_default_plugins/Image
+      Enabled: false
+      Name: Debug ArUco
+      Normalize Range: true
+      Topic:
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /aruco/debug_image
+      Value: false
+    - Class: rviz_default_plugins/Image
+      Enabled: false
+      Name: Gambar objek 12 (hijau)
+      Normalize Range: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /mission/green_image
+      Value: false
+    - Class: rviz_default_plugins/Image
+      Enabled: false
+      Name: Gambar objek 11 (biru)
+      Normalize Range: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /mission/blue_image
+      Value: false
+  Enabled: true
+  Global Options:
+    Background Color: 60; 65; 72
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/Measure
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: 3D
+      Distance: 9.5
+      Focal Point:
+        X: 3.0
+        Y: 2.6
+        Z: 0.0
+      Pitch: 0.85
+      Yaw: -1.5708
+      Near Clip Distance: 0.01
+      Target Frame: <Fixed Frame>
+      Invert Z Axis: false
+      Value: Orbit (rviz)
+    Saved:
+      - Class: rviz_default_plugins/TopDownOrtho
+        Name: Top-Down 2D
+        Scale: 110
+        X: 3.0
+        Y: 3.0
+        Angle: 0
+        Near Clip Distance: 0.01
+        Invert Z Axis: false
+        Value: TopDownOrtho (rviz_default_plugins)
+Window Geometry:
+  Height: 900
+  Width: 1500
+  Displays:
+    collapsed: false

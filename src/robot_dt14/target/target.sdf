@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="yellow_target">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry><cylinder><radius>0.095</radius><length>0.020</length></cylinder></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.095</radius><length>0.020</length></cylinder></geometry>
+        <material>
+          <ambient>1.0 0.92 0.10 1</ambient>
+          <diffuse>1.0 0.90 0.10 1</diffuse>
+          <specular>0.35 0.35 0.20 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
