@@ -42,12 +42,12 @@ sudo apt install -y \
 ```
 
 ### Langkah 2 — Clone Repositori
-> **Penting:** Pastikan direktori tempat *clone* **tidak mengandung spasi** (misalnya `~/RET-502-Project-1`), karena `colcon` dan skrip CMake ROS 2 dapat gagal saat *path* mengandung spasi.
+> **Penting:** Pastikan direktori tempat *clone* **tidak mengandung spasi** (misalnya `~/RET502-Project1_Rizky_Putra`), karena `colcon` dan skrip CMake ROS 2 dapat gagal saat *path* mengandung spasi.
 
 ```bash
 cd ~
-git clone https://github.com/rizky-strg/RET-502-Project-1.git
-cd RET-502-Project-1
+git clone https://github.com/rizky-strg/RET502-Project1_Rizky_Putra.git
+cd RET502-Project1_Rizky_Putra
 ```
 
 ### Langkah 3 — Build Paket `robot_dt14` dan `coast_guard_sim`
@@ -71,7 +71,7 @@ Build dinyatakan sukses apabila terminal menampilkan `Summary: 2 packages finish
 ### Mode A — Otonom Penuh (Rekomendasi Demo)
 1. **Terminal 1** — Jalankan Gazebo Harmonic, RViz2, dan OpenCV Overhead Camera:
    ```bash
-   cd ~/RET-502-Project-1
+   cd ~/RET502-Project1_Rizky_Putra
    source /opt/ros/jazzy/setup.bash
    source install/setup.bash
    ros2 launch coast_guard_sim sim.launch.py localization:=ground_truth
@@ -135,7 +135,7 @@ pkill -9 -f "gz|rviz|ros2"
 
 | Masalah yang Mungkin Muncul | Penyebab | Solusi |
 | :--- | :--- | :--- |
-| Build error akibat *path* tidak ditemukan | Nama folder workspace mengandung spasi | Pindahkan atau ubah nama folder tanpa spasi (mis. `RET-502-Project-1`) |
+| Build error akibat *path* tidak ditemukan | Nama folder workspace mengandung spasi | Pindahkan atau ubah nama folder tanpa spasi (mis. `RET502-Project1_Rizky_Putra`) |
 | Build gagal karena cache komputer lain | Folder `build/`, `install/`, `log/` lama terbawa | Jalankan `rm -rf build install log` lalu `colcon build` ulang |
 | `apt` menampilkan error `404` | Indeks paket server sedang diperbarui | Abaikan jika paket sudah terpasang, atau jalankan `sudo apt update` |
 | `ros2: command not found` | Environment ROS 2 belum dimuat | Jalankan `source /opt/ros/jazzy/setup.bash` |

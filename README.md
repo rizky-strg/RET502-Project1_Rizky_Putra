@@ -26,7 +26,7 @@
 
 ## I. Profil Proyek & Spesifikasi Misi
 
-**`RET-502-Project-1`** mengimplementasikan arsitektur navigasi otonom pada platform robot beroda diferensial **DT-14 (`robot_dt14`)** di lingkungan maritim simulasi **Coast Guard (`coast_guard_sim`)** berukuran **$6{,}0\text{ m} \times 6{,}0\text{ m}$**. Seluruh subsistem dirancang secara modular menggunakan **ROS 2 Jazzy Jalisco**, **Gazebo Harmonic**, **RViz2**, dan **OpenCV**, serta dilengkapi *firmware* **ESP32** sebagai opsi sinkronisasi *Digital Twin*.
+**`RET502-Project1_Rizky_Putra`** mengimplementasikan arsitektur navigasi otonom pada platform robot beroda diferensial **DT-14 (`robot_dt14`)** di lingkungan maritim simulasi **Coast Guard (`coast_guard_sim`)** berukuran **$6{,}0\text{ m} \times 6{,}0\text{ m}$**. Seluruh subsistem dirancang secara modular menggunakan **ROS 2 Jazzy Jalisco**, **Gazebo Harmonic**, **RViz2**, dan **OpenCV**, serta dilengkapi *firmware* **ESP32** sebagai opsi sinkronisasi *Digital Twin*.
 
 | Penulis / Pemilik Repositori | Kolaborator Tim | Konteks Akademik |
 | :--- | :--- | :--- |
@@ -192,12 +192,12 @@ sudo apt install -y \
 ```
 
 ### 2. Clone & Kompilasi Workspace
-> **Catatan Penting:** Pastikan nama direktori tempat *clone* **bebas spasi** (`RET-502-Project-1`), karena *path* yang mengandung spasi akan menggagalkan skrip build CMake/colcon.
+> **Catatan Penting:** Pastikan nama direktori tempat *clone* **bebas spasi** (`RET502-Project1_Rizky_Putra`), karena *path* yang mengandung spasi akan menggagalkan skrip build CMake/colcon.
 
 ```bash
 cd ~
-git clone https://github.com/rizky-strg/RET-502-Project-1.git
-cd RET-502-Project-1
+git clone https://github.com/rizky-strg/RET502-Project1_Rizky_Putra.git
+cd RET502-Project1_Rizky_Putra
 source /opt/ros/jazzy/setup.bash
 rm -rf build install log
 colcon build --packages-select robot_dt14 coast_guard_sim
@@ -308,7 +308,7 @@ Meskipun Project-1 berfokus pada validasi simulasi Gazebo & RViz2, repositori te
 
 | Masalah | Penyebab | Solusi |
 | :--- | :--- | :--- |
-| Build gagal karena *path* tidak ditemukan | Nama direktori mengandung spasi | Pindahkan ke folder bebas spasi, mis. `~/RET-502-Project-1` |
+| Build gagal karena *path* tidak ditemukan | Nama direktori mengandung spasi | Pindahkan ke folder bebas spasi, mis. `~/RET502-Project1_Rizky_Putra` |
 | Build error akibat sisa cache mesin lain | Folder `build/`, `install/`, `log/` lama ikut terbawa | Jalankan `rm -rf build install log` lalu `colcon build` ulang |
 | `apt` menampilkan error `404` | Indeks server apt sedang sinkronisasi | Abaikan jika paket sudah terpasang, atau ulangi `sudo apt update` |
 | `ros2: command not found` | Environment ROS 2 belum dimuat | Jalankan `source /opt/ros/jazzy/setup.bash` |
@@ -334,7 +334,7 @@ Meskipun Project-1 berfokus pada validasi simulasi Gazebo & RViz2, repositori te
 <summary><b>Lihat struktur direktori repositori</b></summary>
 
 ```text
-RET-502-Project-1/
+RET502-Project1_Rizky_Putra/
 ├── README.md                              # Halaman utama dokumentasi proyek
 ├── start_robot.sh                         # Skrip pemicu /mission/command = "start"
 ├── .gitignore
